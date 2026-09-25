@@ -4,14 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kasumba Elijah | Software Developer</title>
+  <title>Kasumba Elijah | Software Engineer & Automation Specialist</title>
   <meta name="description"
-    content="Portfolio of Kasumba Elijah - Software Developer specializing in Mobile Apps, Systems & IT Support.">
+    content="Portfolio of Kasumba Elijah - Software Engineer & Automation Specialist. Full-Stack Web (Next.js, TypeScript), API Integrations (Meta, TikTok), Intelligent Automation, and Mobile Applications.">
+  <meta name="keywords"
+    content="Kasumba Elijah, Software Engineer, Automation Specialist, Full Stack Developer, Next.js, TypeScript, Kotlin, Flutter, Koko Digital, Kampala Uganda">
+  <meta name="author" content="Kasumba Elijah">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Kasumba Elijah | Software Engineer & Automation Specialist">
+  <meta property="og:description"
+    content="Architecting intelligent automation systems, scalable full-stack web platforms, and user-centric mobile applications.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elijah.macz.tech">
+  <meta property="og:image" content="assets/img/profile-img.jpg">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
   <!-- CSS -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -25,62 +37,256 @@
   <!-- Navigation -->
   <nav class="navbar">
     <div class="container nav-container">
-      <a href="#home" class="logo">Elijah.</a>
+      <a href="#home" class="logo">Elijah<span>.</span></a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle Theme">🌙</button>
+        <button class="hamburger" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- Home Section -->
+  <!-- Hero Section -->
   <section id="home" class="hero">
     <div class="container hero-content">
-      <span class="greeting">Hi, I'm</span>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Open for Full-Stack, Automation & Mobile Opportunities</span>
+      </div>
+      <span class="greeting">Hello, I'm</span>
       <h1 class="name">Kasumba Elijah</h1>
-      <h2 class="title">Software Developer | Mobile Apps | Systems & IT Support</h2>
+      <h2 class="hero-subtitle">Software Engineer &amp; Automation Specialist</h2>
       <p class="value-statement">
-        Building efficient, user-centric mobile applications and robust IT systems that solve real-world problems.
+        Architecting intelligent automation systems, scalable full-stack web platforms, and user-centric mobile applications with modern cloud &amp; API integrations.
       </p>
+
+      <div class="highlight-chips">
+        <span class="chip">🚀 Software Engineer &amp; Automation Lead @ Koko Digital</span>
+        <span class="chip">🎓 B.Sc. Computer Engineering (3.8 CGPA)</span>
+        <span class="chip">📱 Mobile &amp; Systems Developer</span>
+        <span class="chip">📍 Kampala, Uganda</span>
+      </div>
+
       <div class="cta-buttons">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="assets/resume.pdf" class="btn btn-secondary" target="_blank">Download CV</a>
-        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        <a href="#projects" class="btn btn-primary">Explore Projects &rarr;</a>
+        <a href="assets/resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Download CV / Resume</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
       </div>
     </div>
   </section>
 
   <!-- About Section -->
-  <section id="about" class="section">
+  <section id="about" class="section bg-light">
     <div class="container">
-      <h2 class="section-title">About Me</h2>
+      <div class="section-header">
+        <span class="section-subtitle">Background &amp; Expertise</span>
+        <h2 class="section-title">About Me</h2>
+        <p class="section-description">
+          Bridging technical engineering rigor with intelligent workflow automation to create high-impact digital products.
+        </p>
+      </div>
+
       <div class="about-content">
         <div class="about-text">
           <p>
-            I am a dedicated Software Developer and IT Professional with a passion for creating seamless digital
-            experiences.
-            My journey bridges the gap between complex backend systems and intuitive mobile interfaces.
-            I focus on delivering practical Minimum Viable Products (MVPs) and scalable systems that drive value.
+            I am a results-driven <strong>Software Engineer</strong> and <strong>Computer Engineering Graduate</strong> (Kampala International University, 3.8 GPA) with a passion for designing automated systems, resilient web architectures, and seamless digital solutions.
           </p>
           <p>
-            Currently, I specialize in:
+            Currently, I lead software engineering and automation at <strong>Koko Digital Studio</strong> (Kampala &amp; Nairobi), where I engineered the agency's proprietary multi-tenant analytics platform, automated executive client reporting pipelines, direct Meta Graph (Instagram) &amp; TikTok Display API integrations, and official web platforms.
           </p>
-          <ul class="focus-list">
-            <li><strong>KMP (Kotlin Multiplatform)</strong> for cross-platform efficiency.</li>
-            <li><strong>Kotlin & Jetpack Compose</strong> for modern Android development.</li>
-            <li>Building practical <strong>MVPs and Systems</strong> for businesses.</li>
-          </ul>
+          <p>
+            My engineering philosophy focuses on replacing repetitive manual operations with reliable, automated code, and delivering intuitive, production-grade applications across web, mobile, and cloud environments.
+          </p>
+
+          <div class="focus-cards">
+            <div class="focus-card">
+              <div class="icon">⚡</div>
+              <h4>Full-Stack &amp; Cloud</h4>
+              <p>Next.js 14, React 18, TypeScript, Node.js, PostgreSQL, Prisma ORM, and cloud deployments.</p>
+            </div>
+            <div class="focus-card">
+              <div class="icon">🤖</div>
+              <h4>Automation &amp; APIs</h4>
+              <p>Meta Graph API, TikTok API, Puppeteer headless rendering, scheduled cron pipelines, and OAuth 2.0.</p>
+            </div>
+            <div class="focus-card">
+              <div class="icon">📱</div>
+              <h4>Mobile &amp; AI</h4>
+              <p>Kotlin, Jetpack Compose, Kotlin Multiplatform (KMP), Flutter, and on-device ML with TFLite.</p>
+            </div>
+            <div class="focus-card">
+              <div class="icon">🖥️</div>
+              <h4>Systems &amp; IT Infrastructure</h4>
+              <p>Server management, LAN/Wi-Fi networking (99.9% uptime), user security, and backup strategies.</p>
+            </div>
+          </div>
         </div>
-        <!-- Optional: Profile Image can go here if layout permits, or keep it text-focused for minimal look -->
+
         <div class="about-image">
           <img src="assets/img/profile-img.jpg" alt="Kasumba Elijah">
+          <div class="about-badge-card">
+            <div class="num">3.8 CGPA</div>
+            <div class="label">B.Sc. Computer Engineering</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Career Journey</span>
+        <h2 class="section-title">Experience &amp; Education</h2>
+        <p class="section-description">
+          A track record of engineering leadership, hands-on development, and academic excellence.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Software Engineer &amp; Automation Lead</h3>
+                <span class="timeline-company">Koko Digital Studio • Kampala &amp; Nairobi</span>
+              </div>
+              <span class="timeline-date">2025 – Present</span>
+            </div>
+            <p class="timeline-desc">
+              Spearheading technology and automation initiatives for one of East Africa's leading creative short-form studios, building internal infrastructure and client-facing digital products.
+            </p>
+            <ul class="timeline-bullets">
+              <li>Architected and launched <strong>Koko Digital Studio Insights</strong>, a proprietary multi-tenant analytics platform streaming live Meta Graph (Instagram) and TikTok Display API data.</li>
+              <li>Engineered <strong>AutoReport AI</strong>, an automated reporting engine generating and dispatching executive PDF reports to clients without manual intervention.</li>
+              <li>Developed the official agency website showcasing high-converting video productions, case studies, and automated discovery shoot booking.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Next.js 14</span>
+              <span>TypeScript</span>
+              <span>Prisma</span>
+              <span>PostgreSQL</span>
+              <span>Meta Graph API</span>
+              <span>TikTok API</span>
+              <span>Puppeteer</span>
+              <span>Tailwind CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Full-Stack Web &amp; Mobile Developer</h3>
+                <span class="timeline-company">MacZ • Mbarara, Bushenyi</span>
+              </div>
+              <span class="timeline-date">2022 – Present</span>
+            </div>
+            <p class="timeline-desc">
+              Delivering full-stack web and mobile applications with an emphasis on scalable architecture, data integrity, and high-performance UI implementation.
+            </p>
+            <ul class="timeline-bullets">
+              <li>Built and maintained responsive web and mobile solutions for regional businesses and clients.</li>
+              <li>Designed relational databases and RESTful API endpoints for optimal data retrieval.</li>
+              <li>Collaborated on user journeys, wireframes, and design implementations following modern UX standards.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Full-Stack Development</span>
+              <span>Mobile Apps</span>
+              <span>Database Architecture</span>
+              <span>UI/UX Implementation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Systems Administration &amp; IT Support Intern</h3>
+                <span class="timeline-company">Softcodes Limited</span>
+              </div>
+              <span class="timeline-date">2024</span>
+            </div>
+            <p class="timeline-desc">
+              Hands-on enterprise systems engineering, hardware diagnostics, and network maintenance.
+            </p>
+            <ul class="timeline-bullets">
+              <li>Maintained server infrastructure and corporate office networks (LAN/Wi-Fi) with 99.9% operational uptime.</li>
+              <li>Resolved hardware, software, and networking issues using Jira for efficient incident tracking.</li>
+              <li>Managed user access controls and executed scheduled system backups in compliance with data integrity policies.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Systems Administration</span>
+              <span>Network Infrastructure</span>
+              <span>Incident Management</span>
+              <span>Data Protection</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Bachelor of Science in Computer Engineering</h3>
+                <span class="timeline-company">Kampala International University (KIU)</span>
+              </div>
+              <span class="timeline-date">2020 – 2025</span>
+            </div>
+            <p class="timeline-desc">
+              Graduated with First Class Honors (CGPA 3.8 / 5.0). Comprehensive curriculum encompassing Computer Architecture, Operating Systems, Embedded Systems, Network Engineering, and Software Design.
+            </p>
+            <div class="timeline-tags">
+              <span>Computer Engineering</span>
+              <span>Embedded Systems</span>
+              <span>Software Engineering</span>
+              <span>CGPA 3.8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Google UX Design Professional Certificate</h3>
+                <span class="timeline-company">Google</span>
+              </div>
+              <span class="timeline-date">2024</span>
+            </div>
+            <p class="timeline-desc">
+              Rigorous professional certification in the design process: empathizing with users, defining pain points, ideating solutions, wireframing, creating mockups, and prototyping accessible user experiences.
+            </p>
+            <div class="timeline-tags">
+              <span>UI/UX Design</span>
+              <span>Wireframing</span>
+              <span>User Research</span>
+              <span>Design Thinking</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -89,38 +295,72 @@
   <!-- Skills Section -->
   <section id="skills" class="section bg-light">
     <div class="container">
-      <h2 class="section-title">Skills</h2>
+      <div class="section-header">
+        <span class="section-subtitle">Technical Proficiency</span>
+        <h2 class="section-title">Skills &amp; Technologies</h2>
+        <p class="section-description">
+          A modern, full-stack toolkit spanning frontend, backend, automation, and native systems.
+        </p>
+      </div>
+
       <div class="skills-grid">
-        <!-- Languages & Frameworks -->
+        <!-- Card 1 -->
         <div class="skill-card">
-          <h3>Languages & Frameworks</h3>
+          <div class="skill-card-icon">⚡</div>
+          <h3>Full-Stack &amp; Cloud</h3>
           <ul class="skill-list">
-            <li>Flutter (Dart)</li>
-            <li>Kotlin (Jetpack Compose)</li>
-            <li>Java</li>
-            <li>HTML/CSS/JS</li>
+            <li>Next.js 14 &amp; React 18</li>
+            <li>TypeScript &amp; Modern JavaScript</li>
+            <li>Node.js &amp; Express.js</li>
+            <li>Tailwind CSS &amp; Modern UI</li>
+            <li>Prisma ORM &amp; PostgreSQL</li>
+            <li>RESTful APIs &amp; GraphQL</li>
+            <li>Vercel &amp; Render Cloud Deployments</li>
           </ul>
         </div>
 
-        <!-- Tools & Tech -->
+        <!-- Card 2 -->
         <div class="skill-card">
-          <h3>Tools & Tech</h3>
+          <div class="skill-card-icon">🤖</div>
+          <h3>Automation &amp; APIs</h3>
           <ul class="skill-list">
-            <li>Firebase</li>
-            <li>SQLite / Room</li>
-            <li>Git & GitHub</li>
-            <li>Android Studio / VS Code</li>
+            <li>Meta Graph API (Instagram Business)</li>
+            <li>TikTok Display API v2</li>
+            <li>OAuth 2.0 &amp; Token Lifecycle</li>
+            <li>Headless PDF Automation (Puppeteer)</li>
+            <li>Automated Email Pipelines (Nodemailer)</li>
+            <li>Scheduled Cron Workflows &amp; Webhooks</li>
+            <li>Multi-Tenant Data Synchronization</li>
           </ul>
         </div>
 
-        <!-- IT & Systems -->
+        <!-- Card 3 -->
         <div class="skill-card">
-          <h3>IT & Systems</h3>
+          <div class="skill-card-icon">📱</div>
+          <h3>Mobile &amp; Cross-Platform</h3>
           <ul class="skill-list">
-            <li>Networking Basics</li>
-            <li>System Support</li>
-            <li>Troubleshooting</li>
-            <li>Hardware Maintenance</li>
+            <li>Kotlin &amp; Jetpack Compose</li>
+            <li>Kotlin Multiplatform (KMP)</li>
+            <li>Flutter &amp; Dart</li>
+            <li>Firebase (Auth, Firestore, Storage)</li>
+            <li>SQLite &amp; Room Database</li>
+            <li>On-Device ML (TensorFlow Lite)</li>
+            <li>Android Studio &amp; Gradle</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="skill-card">
+          <div class="skill-card-icon">🖥️</div>
+          <h3>Systems &amp; IT Engineering</h3>
+          <ul class="skill-list">
+            <li>Computer Systems Architecture</li>
+            <li>Corporate Network Setup (LAN/Wi-Fi)</li>
+            <li>WireGuard Protocol &amp; VPNs</li>
+            <li>Hardware Diagnostics &amp; Maintenance</li>
+            <li>Data Backup &amp; Integrity Protocols</li>
+            <li>Git &amp; GitHub Version Control</li>
+            <li>Jira Incident &amp; Issue Tracking</li>
           </ul>
         </div>
       </div>
@@ -130,82 +370,212 @@
   <!-- Projects Section -->
   <section id="projects" class="section">
     <div class="container">
-      <h2 class="section-title">Projects</h2>
+      <div class="section-header">
+        <span class="section-subtitle">Featured Portfolio</span>
+        <h2 class="section-title">Projects &amp; Solutions</h2>
+        <p class="section-description">
+          Production systems, automation engines, web applications, and mobile solutions I have built.
+        </p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="projects-filter">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="web-automation">Web &amp; Automation</button>
+        <button class="filter-btn" data-filter="mobile-systems">Mobile &amp; Systems</button>
+      </div>
+
       <div class="projects-grid">
 
-        <!-- Project 1 -->
-        <article class="project-card">
+        <!-- Project 1: Koko Insights -->
+        <article class="project-card" data-category="web-automation">
           <div class="project-image">
-            <img src="assets/img/project_attendance.png" alt="Attendance App" loading="lazy">
+            <span class="project-category-badge">Full-Stack Analytics</span>
+            <img src="assets/img/project_koko_insights.png" alt="Koko Digital Studio Insights Platform" loading="lazy">
           </div>
           <div class="project-info">
-            <h3>Attendance App</h3>
-            <p class="project-desc">Automated attendance tracking using face recognition technology.</p>
+            <h3>Koko Digital Studio Insights</h3>
+            <p class="project-desc">
+              Enterprise multi-tenant social media intelligence &amp; live reporting platform. Streams real-time follower growth, impressions, reach, content formats, and stories metrics directly via Meta Graph (Instagram) and TikTok APIs, with on-the-fly executive PDF generation.
+            </p>
             <div class="tags">
-              <span>Kotlin</span>
-              <span>TFLite</span>
-              <span>Face Recognition</span>
+              <span>Next.js 14</span>
+              <span>TypeScript</span>
+              <span>Prisma</span>
+              <span>PostgreSQL</span>
+              <span>Meta Graph API</span>
+              <span>TikTok API</span>
+              <span>Recharts</span>
+              <span>React-PDF</span>
             </div>
             <div class="project-meta">
-              <span class="status">Status: MVP</span>
+              <span class="status-indicator"><span class="dot"></span> In Production</span>
+              <div class="project-actions">
+                <a href="https://github.com/KasumbaElijah/koko-digital-studio-insights" target="_blank" rel="noopener noreferrer" class="action-link">
+                  GitHub &rarr;
+                </a>
+              </div>
             </div>
-            <!-- <a href="#" class="btn-link">View Project &rarr;</a> -->
           </div>
         </article>
 
-        <!-- Project 2 -->
-        <article class="project-card">
+        <!-- Project 2: AutoReport AI -->
+        <article class="project-card" data-category="web-automation">
           <div class="project-image">
+            <span class="project-category-badge">Automation Engine</span>
+            <img src="assets/img/project_social_automation.png" alt="AutoReport AI Platform" loading="lazy">
+          </div>
+          <div class="project-info">
+            <h3>AutoReport AI (Social Media Automation)</h3>
+            <p class="project-desc">
+              Autonomous agency analytics management and automated client report delivery platform. Automatically pulls cross-platform metrics, compiles branded PDF presentations using headless browser automation, and dispatches scheduled executive reports to clients.
+            </p>
+            <div class="tags">
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>Puppeteer</span>
+              <span>PostgreSQL</span>
+              <span>Nodemailer</span>
+              <span>OAuth 2.0</span>
+              <span>REST APIs</span>
+            </div>
+            <div class="project-meta">
+              <span class="status-indicator"><span class="dot"></span> In Production</span>
+              <div class="project-actions">
+                <a href="https://github.com/KasumbaElijah/social-media-automation" target="_blank" rel="noopener noreferrer" class="action-link">
+                  GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Koko Agency Website -->
+        <article class="project-card" data-category="web-automation">
+          <div class="project-image">
+            <span class="project-category-badge">Agency Web Platform</span>
+            <img src="assets/img/project_koko_website.png" alt="Koko Digital Studio Website" loading="lazy">
+          </div>
+          <div class="project-info">
+            <h3>Koko Digital Studio Official Website</h3>
+            <p class="project-desc">
+              High-conversion official agency website for Koko Digital Studio (Kampala &amp; Nairobi) — East Africa's leading short-form video production and creative storytelling studio. Features interactive portfolio showcase reels, service package explorers, and discovery shoot booking.
+            </p>
+            <div class="tags">
+              <span>Next.js 14</span>
+              <span>React 18</span>
+              <span>TypeScript</span>
+              <span>Tailwind CSS</span>
+              <span>Lucide Icons</span>
+              <span>Responsive Design</span>
+            </div>
+            <div class="project-meta">
+              <span class="status-indicator"><span class="dot"></span> Live</span>
+              <div class="project-actions">
+                <a href="https://github.com/KasumbaElijah/koko-digital-website" target="_blank" rel="noopener noreferrer" class="action-link">
+                  GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Face Recognition Attendance App -->
+        <article class="project-card" data-category="mobile-systems">
+          <div class="project-image">
+            <span class="project-category-badge">AI &amp; Mobile</span>
+            <img src="assets/img/project_attendance.png" alt="Face Recognition Attendance App" loading="lazy">
+          </div>
+          <div class="project-info">
+            <h3>Face Recognition Attendance System</h3>
+            <p class="project-desc">
+              Smart attendance verification system utilizing on-device computer vision and deep learning face recognition. Delivers fast, contact-free automated attendance logging without relying on heavy cloud latency.
+            </p>
+            <div class="tags">
+              <span>Kotlin</span>
+              <span>TensorFlow Lite</span>
+              <span>Face Recognition</span>
+              <span>Android</span>
+              <span>Computer Vision</span>
+            </div>
+            <div class="project-meta">
+              <span class="status-indicator"><span class="dot"></span> Completed MVP</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: RentTrack / Nyumba App -->
+        <article class="project-card" data-category="mobile-systems">
+          <div class="project-image">
+            <span class="project-category-badge">Mobile Platform</span>
+            <img src="assets/img/project_nyumba.png" alt="RentTrack Nyumba App" loading="lazy">
+          </div>
+          <div class="project-info">
+            <h3>RentTrack / Nyumba App</h3>
+            <p class="project-desc">
+              Modern property rental and tenancy management platform featuring interactive Google Maps geolocation, direct landlord-tenant communication, listing search filters, and real-time cloud data sync.
+            </p>
+            <div class="tags">
+              <span>Kotlin</span>
+              <span>Google Maps API</span>
+              <span>Firebase Auth</span>
+              <span>Realtime DB</span>
+              <span>Cloud Storage</span>
+            </div>
+            <div class="project-meta">
+              <span class="status-indicator"><span class="dot"></span> Active Project</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: Bridal Shop Record System -->
+        <article class="project-card" data-category="mobile-systems">
+          <div class="project-image">
+            <span class="project-category-badge">KMP Management</span>
             <img src="assets/img/project_bridal.png" alt="Bridal Shop Record System" loading="lazy">
           </div>
           <div class="project-info">
-            <h3>Bridal Shop Record System</h3>
-            <p class="project-desc">A local management system for bridal shop inventory and records.</p>
+            <h3>Bridal Shop ERP &amp; Record System</h3>
+            <p class="project-desc">
+              Dedicated business management and inventory system for bridal boutiques (E-Bouquet). Handles gown stock tracking, fitting appointments, rental returns, and financial bookkeeping with offline-first architecture.
+            </p>
             <div class="tags">
               <span>Jetpack Compose</span>
-              <span>Local DB</span>
+              <span>Kotlin Multiplatform</span>
+              <span>Room / SQLite</span>
               <span>KMP</span>
             </div>
             <div class="project-meta">
-              <span class="status">Status: In Progress</span>
+              <span class="status-indicator"><span class="dot"></span> Active System</span>
+              <div class="project-actions">
+                <a href="https://github.com/KasumbaElijah/elijahfamilybridal" target="_blank" rel="noopener noreferrer" class="action-link">
+                  GitHub &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </article>
 
-        <!-- Project 3 -->
-        <article class="project-card">
+        <!-- Project 7: WireGuard VPN App -->
+        <article class="project-card" data-category="mobile-systems">
           <div class="project-image">
-            <img src="assets/img/project_nyumba.png" alt="Nyumba App" loading="lazy">
+            <span class="project-category-badge">Security &amp; Network</span>
+            <img src="assets/img/project_vpn.png" alt="VPN Application" loading="lazy">
           </div>
           <div class="project-info">
-            <h3>Nyumba App</h3>
-            <p class="project-desc">A property rental and listing platform with Google Maps integration.</p>
-            <div class="tags">
-              <span>Kotlin</span>
-              <span>Google Maps</span>
-              <span>Firebase</span>
-            </div>
-            <div class="project-meta">
-              <span class="status">Status: In Progress</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="project-card">
-          <div class="project-image">
-            <img src="assets/img/project_vpn.png" alt="VPN App" loading="lazy">
-          </div>
-          <div class="project-info">
-            <h3>VPN App</h3>
-            <p class="project-desc">A secure and fast VPN application utilizing WireGuard protocol.</p>
+            <h3>WireGuard Secure VPN Client</h3>
+            <p class="project-desc">
+              High-throughput, lightweight VPN application built with the modern WireGuard cryptographic protocol. Delivers instant tunnel handshake, military-grade encryption, and optimized battery performance.
+            </p>
             <div class="tags">
               <span>Flutter</span>
-              <span>WireGuard</span>
               <span>Dart</span>
+              <span>WireGuard Core</span>
+              <span>Network Security</span>
+              <span>Cross-Platform</span>
             </div>
             <div class="project-meta">
-              <span class="status">Status: MVP</span>
+              <span class="status-indicator"><span class="dot"></span> Completed MVP</span>
             </div>
           </div>
         </article>
@@ -217,36 +587,44 @@
   <!-- Contact Section -->
   <section id="contact" class="section bg-light">
     <div class="container contact-container">
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="contact-text">
-        I'm currently available for freelance work and full-time opportunities.
-        If you have a project that needs some creative touch, or just want to verify my skills, say hello!
-      </p>
+      <div class="section-header">
+        <span class="section-subtitle">Get In Touch</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-description">
+          Whether you have an upcoming project, are looking to automate your workflows, need a full-stack or mobile engineer, or just want to discuss ideas, my inbox is always open.
+        </p>
+      </div>
+
       <div class="contact-links">
         <a href="mailto:kasumbaelijah8402@gmail.com" class="contact-item">
           <span class="icon">✉️</span>
           <span>kasumbaelijah8402@gmail.com</span>
         </a>
-        <a href="https://github.com/KasumbaElijah" target="_blank" class="contact-item">
-          <span class="icon">🐙</span>
-          <span>GitHub</span>
+        <a href="https://wa.me/256700174951" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <span class="icon">💬</span>
+          <span>WhatsApp: +256 700 174 951</span>
         </a>
-        <a href="https://www.linkedin.com/in/kasumba-elijah-3b3544224/" target="_blank" class="contact-item">
+        <a href="https://github.com/KasumbaElijah" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <span class="icon">🐙</span>
+          <span>github.com/KasumbaElijah</span>
+        </a>
+        <a href="https://www.linkedin.com/in/kasumba-elijah-3b3544224/" target="_blank" rel="noopener noreferrer" class="contact-item">
           <span class="icon">💼</span>
           <span>LinkedIn</span>
         </a>
-        <!-- WhatsApp Optional -->
-        <a href="https://wa.me/256700174951" target="_blank" class="contact-item">
-          <span class="icon">💬</span>
-          <span>WhatsApp</span>
-        </a>
+      </div>
+
+      <div class="location-note">
+        <span>📍 Based in Kampala, Uganda • Open to Remote Worldwide &amp; Relocation</span>
       </div>
     </div>
   </section>
 
+  <!-- Footer -->
   <footer>
     <div class="container">
-      <p>&copy; 2025 Kasumba Elijah. Built with clean code.</p>
+      <p>&copy; 2026 Kasumba Elijah. Built with clean code, modern performance &amp; passion.</p>
+      <p class="sub">Hosted on <a href="https://elijah.macz.tech" style="text-decoration: underline; color: var(--primary-color);">elijah.macz.tech</a></p>
     </div>
   </footer>
 
