@@ -1,118 +1,82 @@
 # Portfolio | Kasumba Elijah
 
-A modern, ultra-fast developer portfolio website engineered with zero dependencies, clean typography, and responsive design.
+A crisp, modern developer portfolio website engineered in a **Developer Editorial** aesthetic with zero external JavaScript frameworks, custom bento grids, and accessible light/dark theming.
 
-🌐 **Live Website**: [https://elijah.macz.tech](https://elijah.macz.tech)
-
----
-
-## 🚀 Overview
-
-This repository hosts the personal portfolio of **Kasumba Elijah**, a Software Engineer and Automation Specialist based in Kampala, Uganda. The site highlights full-stack engineering, workflow automation pipelines, mobile applications, and enterprise IT infrastructure.
-
-Built with a "less is more" philosophy, the site delivers near-instant load times by relying exclusively on semantic HTML5, modern CSS3 variables, and vanilla ES6 JavaScript—avoiding heavy runtime frameworks.
+**Live Website:** [https://elijah.macz.tech](https://elijah.macz.tech)
 
 ---
 
-## ✨ Features
+## Overview
 
-*   **🌓 Dark & Light Theme**: Seamless switcher with persistent user preference (`localStorage`) and automatic fallback to system OS theme (`prefers-color-scheme`).
-*   **🗂️ Interactive Project Filtering**: Category filters (All, Web & Automation, Mobile & Systems) with smooth transitions.
-*   **⏳ Experience & Education Timeline**: Detailed career milestones, from Software Engineer & Automation Lead at **Koko Digital Studio** to Full-Stack Developer at **MacZ**, Softcodes Limited, and First Class Honors at **Kampala International University** (CGPA 3.8).
-*   **⚡ Zero External JS Frameworks**: 100% dependency-free vanilla architecture for optimal performance, accessibility, and Core Web Vitals.
-*   **📱 Fully Fluid & Responsive**: Polished mobile navigation drawer and adaptable multi-column layouts across mobile, tablet, and desktop screens.
-*   **📄 Quick Resume Access**: Dedicated CV download link integrated into navigation and hero CTAs.
+This repository hosts the personal portfolio of **Kasumba Elijah**, a Software Engineer & Automation Specialist based in Kampala, Uganda. The site showcases full-stack analytics platforms, API automation pipelines, cross-platform mobile software, and enterprise systems engineering.
+
+Built completely dependency-free using semantic HTML5, modern CSS custom properties, and vanilla ES6+ JavaScript for near-instant load times and effortless maintenance.
 
 ---
 
-## 🛠️ Technology Stack
+## Highlights & Design System
 
-*   **Markup**: Semantic HTML5 with OpenGraph social metadata and accessibility best practices.
-*   **Styling**: Pure CSS3 utilizing CSS Custom Properties (variables), Flexbox, CSS Grid, and subtle backdrop filters.
-*   **Scripting**: Vanilla JavaScript (ES6+) for theme persistence, filtering, active scroll spies, and mobile menus.
-*   **Typography**: Inter via Google Fonts.
+* **Crisp Developer Editorial Typography**: Pairs **Plus Jakarta Sans** for tight display hierarchy with **JetBrains Mono** for index labels, dates, badges, and technical tags.
+* **Warm Alabaster & Deep Obsidian Themes**: Persistent theme switcher (`localStorage`) with automatic OS fallback (`prefers-color-scheme`) and an inline anti-FOUC head script to prevent flash on load.
+* **Floating Frosted-Glass Navigation**: Centered pill navigation with scroll elevation, active section scroll-spy, and an animated hamburger-to-X mobile menu drawer.
+* **About & Skills Bento Grids**: Eliminates redundant lists with a structured bento layout framing bio narrative, graduation portrait, career focus tiles, and a scannable technical stack matrix.
+* **Asymmetric Featured + Grid Projects**: Highlights flagship web & automation captures inside browser-framed stages alongside a balanced 2×2 frosted app-icon showcase for mobile & systems apps, paired with race-free category filtering.
+* **Separated Career & Education**: Distinct editorial timeline for work experience (Koko Digital Studio, MacZ, Softcodes Limited) followed by dedicated Education & Certifications cards (KIU First Class Honors 3.8 CGPA, Google UX Design Certificate).
+* **High-Contrast Contact CTA**: Direct email link, one-click Copy Email with instant feedback, and inline SVG links for WhatsApp, GitHub, LinkedIn, and Resume PDF.
+* **Reduced-Motion Safe Scroll Reveals**: Subtle `IntersectionObserver` entrance transitions that respect `prefers-reduced-motion` and progressive enhancement.
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```bash
 /
-├── index.html              # Main single-page application & content
+├── index.html              # Semantic single-page layout & inline SVG icons
 ├── CNAME                   # Custom domain routing (elijah.macz.tech)
 ├── assets
 │   ├── css
-│   │   └── style.css       # Design system, layout, responsive queries, and dark/light themes
+│   │   └── style.css       # Crisp Developer Editorial design system & themes
 │   ├── js
-│   │   └── main.js         # Theme management, project filtering, scroll-spy, and hamburger menu
-│   ├── img                 # High-resolution project captures and profile imagery
-│   │   ├── project_koko_insights.png
-│   │   ├── project_social_automation.png
-│   │   ├── project_koko_website.png
-│   │   ├── project_attendance.png
-│   │   ├── project_nyumba.png
-│   │   ├── project_bridal.png
-│   │   ├── project_vpn.png
-│   │   └── profile-img.jpg
+│   │   └── main.js         # Theme sync, filters, scroll-spy, reveals & copy-email
+│   ├── img                 # Flagship UI captures, app icons, and profile portrait
 │   └── resume.pdf          # Professional CV / Resume
 └── README.md
 ```
 
 ---
 
-## 🌟 Featured Projects Highlighted
+## Local Development
 
-1.  **Koko Digital Studio Insights**: Multi-tenant analytics & reporting engine integrating Meta Graph (Instagram) and TikTok Display API v2 with on-the-fly executive PDF generation.
-2.  **AutoReport AI (Social Media Automation)**: Autonomous reporting pipeline leveraging Puppeteer headless browser rendering and scheduled email delivery for client reports.
-3.  **Koko Digital Studio Official Website**: Creative agency platform built with Next.js 14 and Tailwind CSS featuring interactive portfolio showcases.
-4.  **Face Recognition Attendance System**: Smart on-device computer vision and attendance logging with Kotlin & TensorFlow Lite.
-5.  **RentTrack / Nyumba App**: Property rental and tenant management system with Google Maps API and Firebase real-time synchronization.
-6.  **Bridal Shop ERP & Record System**: Inventory and boutique operations management built with Kotlin Multiplatform (KMP) and SQLite/Room.
-7.  **WireGuard Secure VPN Client**: Lightweight, cryptographic mobile VPN client built with Flutter and WireGuard protocol.
+```bash
+git clone https://github.com/KasumbaElijah/iPortfolio.git
+cd iPortfolio
+python3 -m http.server 8080
+```
 
----
-
-## 🔧 Setup & Local Development
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/KasumbaElijah/iPortfolio.git
-    cd iPortfolio
-    ```
-
-2.  **Run locally:**
-    *   Simply open `index.html` in any modern web browser.
-    *   Or serve via a local static web server:
-        ```bash
-        python3 -m http.server 8080
-        ```
-    *   Navigate to `http://localhost:8080` in your browser.
+Then open [http://localhost:8080](http://localhost:8080) in your browser.
 
 ---
 
-## 📝 Maintenance
+## Updating Your CV / Resume
 
-### How to Update Your CV / Resume
-
-1.  **Export** your updated resume as a PDF.
-2.  **Name** the file `resume.pdf`.
-3.  **Place** it in the `assets/` folder, replacing `assets/resume.pdf`.
-4.  **Commit and push**:
-    ```bash
-    git add assets/resume.pdf
-    git commit -m "Update professional resume"
-    git push origin main
-    ```
+1. Export your updated resume as `resume.pdf`.
+2. Replace `assets/resume.pdf`.
+3. Commit and push to `main`:
+   ```bash
+   git add assets/resume.pdf
+   git commit -m "Update professional resume"
+   git push origin main
+   ```
 
 ---
 
-## 📬 Contact & Connect
+## Contact
 
-*   **Website**: [elijah.macz.tech](https://elijah.macz.tech)
-*   **Email**: [kasumbaelijah8402@gmail.com](mailto:kasumbaelijah8402@gmail.com)
-*   **WhatsApp**: [+256 700 174 951](https://wa.me/256700174951)
-*   **LinkedIn**: [Kasumba Elijah](https://www.linkedin.com/in/kasumba-elijah-3b3544224/)
-*   **GitHub**: [@KasumbaElijah](https://github.com/KasumbaElijah)
+* **Website**: [elijah.macz.tech](https://elijah.macz.tech)
+* **Email**: [kasumbaelijah8402@gmail.com](mailto:kasumbaelijah8402@gmail.com)
+* **WhatsApp**: [+256 700 174 951](https://wa.me/256700174951)
+* **LinkedIn**: [Kasumba Elijah](https://www.linkedin.com/in/kasumba-elijah-3b3544224/)
+* **GitHub**: [@KasumbaElijah](https://github.com/KasumbaElijah)
 
 ---
 &copy; 2026 Kasumba Elijah. All rights reserved.

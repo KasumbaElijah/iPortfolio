@@ -1,101 +1,237 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Theme Toggle Management
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const savedTheme = localStorage.getItem('portfolio-theme');
+  const root = document.documentElement;
 
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
+  /* 1. Theme Toggle Management (Syncs with anti-FOUC head script) */
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function syncThemeButton(theme) {
+    if (!themeToggleBtn) return;
+    const isDark = theme === 'dark';
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    themeToggleBtn.setAttribute(
+      'title',
+      isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'
+    );
+    themeToggleBtn.setAttribute(
+      'aria-label',
+      isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'
+    );
+  }
+
+  function applyTheme(theme, persist = true) {
+    root.setAttribute('data-theme', theme);
+    if (persist) {
+      try {
         localStorage.setItem('portfolio-theme', theme);
-        if (themeToggleBtn) {
-            themeToggleBtn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
-            themeToggleBtn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+      } catch (e) {}
+    }
+    syncThemeButton(theme);
+  }
+
+  const initialTheme =
+    root.getAttribute('data-theme') || (prefersDark.matches ? 'dark' : 'light');
+  syncThemeButton(initialTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  // Follow OS theme changes if user has not explicitly picked one
+  if (prefersDark && prefersDark.addEventListener) {
+    prefersDark.addEventListener('change', (e) => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('portfolio-theme');
+      } catch (err) {}
+      if (!saved) {
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      }
+    });
+  }
+
+  /* 2. Floating Navbar Scroll State & Mobile Menu */
+  const siteHeader = document.getElementById('site-header');
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+
+  function updateHeaderState() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+  }
+
+  updateHeaderState();
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+  function setMenuOpen(open) {
+    if (!hamburger || !navLinks) return;
+    navLinks.classList.toggle('active', open);
+    hamburger.classList.toggle('is-open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = !navLinks.classList.contains('active');
+      setMenuOpen(isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        setMenuOpen(false);
+        hamburger.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        navLinks.classList.contains('active') &&
+        !navLinks.contains(e.target) &&
+        !hamburger.contains(e.target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  /* 3. Race-Free Project Category Filter */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filterValue = btn.getAttribute('data-filter');
+
+      filterBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+      });
+
+      projectCards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        const shouldShow = filterValue === 'all' || category === filterValue;
+
+        card.classList.remove('is-filtering-in');
+        if (shouldShow) {
+          card.classList.remove('is-hidden');
+          // Force reflow so staggered entrance replays cleanly
+          void card.offsetWidth;
+          card.classList.add('is-filtering-in');
+        } else {
+          card.classList.add('is-hidden');
         }
-    }
-
-    if (savedTheme) {
-        applyTheme(savedTheme);
-    } else if (prefersDark.matches) {
-        applyTheme('dark');
-    } else {
-        applyTheme('light');
-    }
-
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme') || (prefersDark.matches ? 'dark' : 'light');
-            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-        });
-    }
-
-    // 2. Mobile Navigation Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    const links = document.querySelectorAll('.nav-links li a');
-
-    if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            hamburger.classList.toggle('toggle');
-        });
-
-        links.forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                hamburger.classList.remove('toggle');
-            });
-        });
-    }
-
-    // 3. Project Category Filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filterValue === 'all' || category === filterValue) {
-                    card.style.display = 'flex';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 20);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(10px)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 200);
-                }
-            });
-        });
+      });
     });
+  });
 
-    // 4. Scroll Active Link Highlighting
-    const sections = document.querySelectorAll('section[id]');
-    const navItems = document.querySelectorAll('.nav-links a');
+  /* 4. Scroll-Spy Active Navigation Highlighting */
+  const sections = document.querySelectorAll('main section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.pageYOffset >= sectionTop - 160) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navItems.forEach(a => {
-            a.classList.remove('active');
-            if (a.getAttribute('href') === `#${current}`) {
-                a.classList.add('active');
-            }
-        });
+  function setActiveNav(sectionId) {
+    navAnchors.forEach((anchor) => {
+      anchor.classList.toggle(
+        'active',
+        anchor.getAttribute('href') === `#${sectionId}`
+      );
     });
+  }
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-32% 0px -58% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  /* 5. Scroll-Reveal Animations (Reduced-Motion Safe) */
+  const revealEls = document.querySelectorAll('.reveal');
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  /* 6. One-Click Copy Email Button */
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    let copyTimer = null;
+    const copyLabel = copyBtn.querySelector('.copy-label');
+
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || 'kasumbaelijah8402@gmail.com';
+      let copied = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch (err) {}
+      }
+
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          copied = true;
+        } catch (err) {}
+        document.body.removeChild(helper);
+      }
+
+      if (copied) {
+        copyBtn.classList.add('is-copied');
+        if (copyLabel) copyLabel.textContent = 'Copied!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
+          if (copyLabel) copyLabel.textContent = 'Copy Email';
+        }, 2200);
+      }
+    });
+  }
 });
