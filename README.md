@@ -20,7 +20,7 @@ Built completely dependency-free using semantic HTML5, modern CSS custom propert
 * **Warm Alabaster & Deep Obsidian Themes**: Persistent theme switcher (`localStorage`) with automatic OS fallback (`prefers-color-scheme`) and an inline anti-FOUC head script to prevent flash on load.
 * **Floating Frosted-Glass Navigation**: Centered pill navigation with scroll elevation, active section scroll-spy, and an animated hamburger-to-X mobile menu drawer.
 * **About & Skills Bento Grids**: Eliminates redundant lists with a structured bento layout framing bio narrative, graduation portrait, career focus tiles, and a scannable technical stack matrix.
-* **Asymmetric Featured + Grid Projects**: Highlights flagship web & automation captures inside browser-framed stages alongside a balanced 2×2 frosted app-icon showcase for mobile & systems apps, paired with race-free category filtering.
+* **Asymmetric Featured + Grid Projects**: Highlights flagship web & automation captures inside browser-framed stages — including an inline 1080p **Koko Digital Studio Insights** product demo reel with a Video/Dashboard toggle and full-screen Theater Mode lightbox — alongside a balanced 2×2 frosted app-icon showcase for mobile & systems apps, paired with race-free category filtering.
 * **Separated Career & Education**: Distinct editorial timeline for work experience (Koko Digital Studio, MacZ, Softcodes Limited) followed by dedicated Education & Certifications cards (KIU First Class Honors 3.8 CGPA, Google UX Design Certificate).
 * **High-Contrast Contact CTA**: Direct email link, one-click Copy Email with instant feedback, and inline SVG links for WhatsApp, GitHub, LinkedIn, and Resume PDF.
 * **Reduced-Motion Safe Scroll Reveals**: Subtle `IntersectionObserver` entrance transitions that respect `prefers-reduced-motion` and progressive enhancement.
@@ -39,6 +39,8 @@ Built completely dependency-free using semantic HTML5, modern CSS custom propert
 │   ├── js
 │   │   └── main.js         # Theme sync, filters, scroll-spy, reveals & copy-email
 │   ├── img                 # Flagship UI captures, app icons, and profile portrait
+│   ├── video
+│   │   └── koko-insights-demo.mp4  # 1080p Koko Digital Studio Insights product reel
 │   └── resume.pdf          # Professional CV / Resume
 └── README.md
 ```

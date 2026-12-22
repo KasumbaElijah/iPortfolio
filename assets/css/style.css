@@ -647,6 +647,41 @@ button {
   margin-bottom: 64px;
 }
 
+.btn-video-cta {
+  padding-left: 14px;
+  padding-right: 16px;
+}
+
+.play-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1.5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-video-cta:hover .play-badge {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.demo-duration {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
 /* Architectural Proof Strip */
 .proof-strip {
   display: grid;
@@ -1074,6 +1109,192 @@ button {
 
 .project-card:hover .browser-viewport img {
   transform: scale(1.03);
+}
+
+/* Interactive Video Demo Stage inside Flagship Browser Frame */
+.browser-stage-video {
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+.project-featured .browser-stage-video {
+  padding: 24px;
+  justify-content: center;
+}
+
+.browser-stage-video .browser-viewport {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0 0 12px 12px;
+}
+
+.browser-chrome-interactive {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.browser-chrome-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.browser-chrome-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.media-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.media-tab {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.media-tab:hover {
+  color: #ffffff;
+}
+
+.media-tab.active {
+  background-color: rgba(129, 140, 248, 0.24);
+  color: #e0e7ff;
+}
+
+.theater-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.theater-btn:hover {
+  background-color: rgba(129, 140, 248, 0.25);
+  border-color: rgba(165, 180, 252, 0.45);
+  color: #ffffff;
+}
+
+.browser-viewport-video {
+  aspect-ratio: 16 / 9;
+  position: relative;
+  background-color: #090a0f;
+}
+
+.media-panel {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.media-panel.is-active {
+  display: block;
+}
+
+.demo-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background-color: #090a0f;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(9, 10, 15, 0.22) 0%, rgba(9, 10, 15, 0.62) 100%);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffffff;
+  transition: opacity 0.25s ease, background 0.25s ease;
+}
+
+.video-play-overlay:hover {
+  background: linear-gradient(180deg, rgba(9, 10, 15, 0.14) 0%, rgba(9, 10, 15, 0.5) 100%);
+}
+
+.video-play-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.play-orb {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(17, 19, 24, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 8px rgba(129, 140, 248, 0.2), 0 18px 36px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  transition: transform 0.25s var(--ease), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.video-play-overlay:hover .play-orb {
+  transform: scale(1.08);
+  background: #4f46e5;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.play-overlay-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(11, 13, 19, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f3f4f7;
+}
+
+.play-overlay-sub {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+.project-link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 /* Frosted App-Icon Showcase Stage (Zero Cropping!) */
@@ -1754,6 +1975,141 @@ button {
 }
 
 /* ==========================================================================
+   Cinema Video Lightbox Modal
+   ========================================================================== */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+
+.video-modal[hidden] {
+  display: none;
+}
+
+.video-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.video-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 8, 12, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.video-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  background-color: #11131b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 32px 72px -12px rgba(0, 0, 0, 0.75);
+  transform: scale(0.97) translateY(10px);
+  transition: transform 0.28s var(--ease);
+  color: #f3f4f7;
+}
+
+.video-modal.is-open .video-modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: #151824;
+}
+
+.video-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.video-modal-title-group h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.video-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.video-modal-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.video-modal-repo:hover {
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #a5b4fc;
+}
+
+.video-modal-close {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f3f4f7;
+}
+
+.video-modal-stage {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-color: #090a0f;
+}
+
+.video-modal-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #12151f;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #cbd5e1;
+}
+
+.video-modal-caption span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* ==========================================================================
    Scroll-Reveal Animations (Progressive Enhancement + Reduced Motion Safe)
    ========================================================================== */
 html.js-enabled .reveal {
@@ -2006,6 +2362,26 @@ html.js-enabled .reveal.is-visible {
   }
 
   .footer-sep {
+    display: none;
+  }
+
+  .browser-chrome-interactive .browser-url {
+    display: none;
+  }
+
+  .play-overlay-sub {
+    display: none;
+  }
+
+  .video-modal {
+    padding: 12px;
+  }
+
+  .video-modal-header {
+    padding: 12px 14px;
+  }
+
+  .video-modal-repo {
     display: none;
   }
 }

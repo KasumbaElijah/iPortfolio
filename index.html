@@ -136,6 +136,13 @@
             Explore Selected Work
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
+          <button type="button" class="btn btn-secondary btn-video-cta" data-open-demo-modal>
+            <span class="play-badge" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <span>Watch Analytics Demo</span>
+            <span class="demo-duration">0:48</span>
+          </button>
           <a href="assets/resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             Download CV
@@ -279,36 +286,70 @@
 
         <div class="projects-showcase" id="projects-grid">
 
-          <!-- Project 1: FLAGSHIP FULL-WIDTH SPOTLIGHT -->
+          <!-- Project 1: FLAGSHIP FULL-WIDTH SPOTLIGHT WITH LIVE DEMO REEL -->
           <article class="project-card project-featured" data-category="web-automation">
-            <div class="project-media browser-stage">
-              <div class="browser-chrome" aria-hidden="true">
-                <div class="browser-dots"><span></span><span></span><span></span></div>
-                <div class="browser-url">insights.kokodigital.studio</div>
+            <div class="project-media browser-stage browser-stage-dark browser-stage-video">
+              <div class="browser-chrome browser-chrome-interactive">
+                <div class="browser-chrome-left">
+                  <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-url">insights.kokodigital.studio</div>
+                </div>
+                <div class="browser-chrome-controls">
+                  <div class="media-switcher" role="tablist" aria-label="Switch project preview mode">
+                    <button type="button" class="media-tab active" role="tab" aria-selected="true" data-media-tab="video">Video Demo</button>
+                    <button type="button" class="media-tab" role="tab" aria-selected="false" data-media-tab="image">Dashboard</button>
+                  </div>
+                  <button type="button" class="theater-btn" data-open-demo-modal aria-label="Expand video in theater mode" title="Watch in Theater Mode">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+                  </button>
+                </div>
               </div>
-              <div class="browser-viewport">
-                <img src="assets/img/project_koko_insights.png" alt="Koko Digital Studio Insights multi-tenant analytics dashboard" loading="lazy">
+
+              <div class="browser-viewport browser-viewport-video">
+                <!-- Interactive Video Reel Panel -->
+                <div class="media-panel is-active" data-media-panel="video">
+                  <video
+                    id="flagship-demo-video"
+                    class="demo-video"
+                    playsinline
+                    preload="metadata"
+                    src="assets/video/koko-insights-demo.mp4#t=2"
+                    aria-label="Koko Digital Studio Insights analytics report product demo video">
+                  </video>
+                  <button type="button" class="video-play-overlay" id="inline-play-trigger" aria-label="Play Koko Digital Studio Insights analytics demo video">
+                    <span class="play-orb" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </span>
+                    <span class="play-overlay-pill">Watch Product Demo &middot; 0:48</span>
+                    <span class="play-overlay-sub">From 2 Hours to 1 Minute &middot; Live IG &amp; TikTok Reporting</span>
+                  </button>
+                </div>
+
+                <!-- Static Dashboard Capture Panel -->
+                <div class="media-panel" data-media-panel="image">
+                  <img src="assets/img/project_koko_insights.png" alt="Koko Digital Studio Insights multi-tenant analytics dashboard" loading="lazy">
+                </div>
               </div>
             </div>
 
             <div class="project-body">
               <div class="project-top-meta">
-                <span class="project-kicker">FLAGSHIP &middot; FULL-STACK ANALYTICS</span>
+                <span class="project-kicker">FLAGSHIP &middot; LIVE DEMO REEL</span>
                 <span class="status-pill"><span class="dot"></span> In Production</span>
               </div>
               <h3>Koko Digital Studio Insights</h3>
               <p class="project-desc">
-                Enterprise multi-tenant social media intelligence &amp; live reporting engine built for Koko Digital Studio. Streams real-time follower growth, impressions, reach, content format breakdowns, and stories metrics directly via Meta Graph (Instagram) and TikTok APIs, complete with on-the-fly executive PDF export.
+                End-to-end agency analytics platform cutting monthly client reporting from 2 hours down to 60 seconds. Streams live Instagram &amp; TikTok metrics with period-over-period growth, enforces strict Role-Based Access Control (RBAC) per Account Manager, manages commentary approval workflows with 1-click A4 PDF exports, and syncs 50K+ viral hits straight to Google Sheets.
               </p>
               <div class="tags">
                 <span>Next.js 14</span>
                 <span>TypeScript</span>
-                <span>Prisma</span>
                 <span>PostgreSQL</span>
+                <span>RBAC</span>
                 <span>Meta Graph API</span>
                 <span>TikTok API</span>
-                <span>Recharts</span>
-                <span>React-PDF</span>
+                <span>A4 PDF Export</span>
+                <span>Google Sheets Sync</span>
               </div>
               <div class="project-footer">
                 <a href="https://github.com/KasumbaElijah/koko-digital-studio-insights" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -316,6 +357,10 @@
                   <span>View Repository</span>
                   <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </a>
+                <button type="button" class="project-link project-link-btn" data-open-demo-modal>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span>Theater Mode</span>
+                </button>
               </div>
             </div>
           </article>
@@ -849,6 +894,45 @@
       </div>
     </div>
   </footer>
+
+  <!-- Cinema Video Demo Modal -->
+  <div class="video-modal" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+    <div class="video-modal-backdrop" data-close-demo-modal></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-header">
+        <div class="video-modal-title-group">
+          <span class="status-pill"><span class="dot"></span> Product Reel &middot; 0:48</span>
+          <h3 id="demo-modal-title">Koko Digital Studio Insights</h3>
+        </div>
+        <div class="video-modal-actions">
+          <a href="https://github.com/KasumbaElijah/koko-digital-studio-insights" target="_blank" rel="noopener noreferrer" class="video-modal-repo">
+            <span>GitHub</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="icon-btn video-modal-close" data-close-demo-modal aria-label="Close video player">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="video-modal-stage">
+        <video
+          id="modal-demo-video"
+          class="demo-video"
+          controls
+          playsinline
+          preload="none"
+          src="assets/video/koko-insights-demo.mp4"
+          aria-label="Full screen Koko Digital Studio Insights product demo video">
+        </video>
+      </div>
+      <div class="video-modal-caption">
+        <span>Live Instagram &amp; TikTok Sync</span>
+        <span>Role-Based Access Control</span>
+        <span>Approval Workflow &amp; A4 PDF Export</span>
+        <span>50K+ Bonus Tracker</span>
+      </div>
+    </div>
+  </div>
 
   <script src="assets/js/main.js"></script>
 </body>

@@ -234,4 +234,105 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* 7. Flagship Analytics Video Reel & Cinema Lightbox Modal */
+  const inlineVideo = document.getElementById('flagship-demo-video');
+  const inlinePlayTrigger = document.getElementById('inline-play-trigger');
+  const mediaTabs = document.querySelectorAll('[data-media-tab]');
+  const mediaPanels = document.querySelectorAll('[data-media-panel]');
+  const demoModal = document.getElementById('demo-modal');
+  const modalVideo = document.getElementById('modal-demo-video');
+  const openModalTriggers = document.querySelectorAll('[data-open-demo-modal]');
+  const closeModalTriggers = document.querySelectorAll('[data-close-demo-modal]');
+
+  if (inlineVideo && inlinePlayTrigger) {
+    inlinePlayTrigger.addEventListener('click', () => {
+      inlinePlayTrigger.classList.add('is-hidden');
+      inlineVideo.controls = true;
+      try {
+        inlineVideo.currentTime = 0;
+      } catch (e) {}
+      inlineVideo.play().catch(() => {});
+    });
+
+    inlineVideo.addEventListener('play', () => {
+      inlinePlayTrigger.classList.add('is-hidden');
+      inlineVideo.controls = true;
+    });
+
+    inlineVideo.addEventListener('ended', () => {
+      inlineVideo.controls = false;
+      inlinePlayTrigger.classList.remove('is-hidden');
+    });
+  }
+
+  mediaTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-media-tab');
+      mediaTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      mediaPanels.forEach((panel) => {
+        const match = panel.getAttribute('data-media-panel') === target;
+        panel.classList.toggle('is-active', match);
+      });
+      if (target !== 'video' && inlineVideo && !inlineVideo.paused) {
+        inlineVideo.pause();
+      }
+    });
+  });
+
+  let lastFocusedEl = null;
+
+  function openDemoModal() {
+    if (!demoModal || !modalVideo) return;
+    lastFocusedEl = document.activeElement;
+    if (inlineVideo && !inlineVideo.paused) {
+      inlineVideo.pause();
+    }
+    demoModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      demoModal.classList.add('is-open');
+    });
+    try {
+      modalVideo.currentTime = 0;
+    } catch (e) {}
+    modalVideo.play().catch(() => {});
+    const closeBtn = demoModal.querySelector('.video-modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeDemoModal() {
+    if (!demoModal || demoModal.hidden) return;
+    demoModal.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (modalVideo && !modalVideo.paused) {
+      modalVideo.pause();
+    }
+    setTimeout(() => {
+      if (!demoModal.classList.contains('is-open')) {
+        demoModal.hidden = true;
+      }
+    }, 240);
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+  }
+
+  openModalTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', openDemoModal);
+  });
+
+  closeModalTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', closeDemoModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && demoModal && !demoModal.hidden) {
+      closeDemoModal();
+    }
+  });
 });
