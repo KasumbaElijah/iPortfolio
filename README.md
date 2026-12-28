@@ -21,7 +21,7 @@ Built completely dependency-free using semantic HTML5, modern CSS custom propert
 * **Floating Frosted-Glass Navigation**: Centered pill navigation with scroll elevation, active section scroll-spy, and an animated hamburger-to-X mobile menu drawer.
 * **About & Skills Bento Grids**: Eliminates redundant lists with a structured bento layout framing bio narrative, graduation portrait, career focus tiles, and a scannable technical stack matrix.
 * **Asymmetric Featured + Grid Projects**: Highlights flagship web & automation captures inside browser-framed stages — including an inline 1080p **Koko Digital Studio Insights** product demo reel with a Video/Dashboard toggle and full-screen Theater Mode lightbox — alongside a balanced 2×2 frosted app-icon showcase for mobile & systems apps, paired with race-free category filtering.
-* **Separated Career & Education**: Distinct editorial timeline for work experience (Koko Digital Studio, MacZ, Softcodes Limited) followed by dedicated Education & Certifications cards (KIU First Class Honors 3.8 CGPA, Google UX Design Certificate).
+* **Separated Career & Education**: Distinct editorial timeline for work experience (Koko Digital Studio, Softcodes Limited, MacZ) followed by dedicated Education & Certifications cards (KIU Second Class Upper 3.8 CGPA, Coursera/Google UX Design Certificate, Google Africa Developer Training Program).
 * **High-Contrast Contact CTA**: Direct email link, one-click Copy Email with instant feedback, and inline SVG links for WhatsApp, GitHub, LinkedIn, and Resume PDF.
 * **Reduced-Motion Safe Scroll Reveals**: Subtle `IntersectionObserver` entrance transitions that respect `prefers-reduced-motion` and progressive enhancement.
 
