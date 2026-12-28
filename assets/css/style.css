@@ -1648,10 +1648,26 @@ button {
   margin-bottom: 0;
 }
 
+.exp-earlier {
+  margin-top: 28px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.exp-earlier strong {
+  color: var(--text);
+}
+
 /* Education & Certifications Bento Row */
 .credentials-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
